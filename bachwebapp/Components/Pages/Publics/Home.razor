@@ -1,0 +1,28 @@
+﻿@inject NavigationManager Navigation
+@page "/"
+@rendermode InteractiveServer
+
+
+<PageTitle>Home</PageTitle>
+
+<h1>Hello, world!</h1>
+
+Welcome to your new app.
+
+
+<bachwebapp.Components.AttributeSplatting.CompButton @attributes="atributosBoton" @onclick="NavegarAForm" />
+
+
+@code 
+{
+	public Dictionary<string, object> atributosBoton = new Dictionary<string, object>
+	{
+		{"class", "btn btn-success"},
+		{"style", "font-size: 18px"}
+	};
+
+	private void NavegarAForm()
+	{
+		Navigation.NavigateTo("/registrar-producto");
+	}
+}
